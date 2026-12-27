@@ -55,7 +55,7 @@ const { current = '' } = Astro.props;
     flex-shrink: 0;
   }
 
-  @media screen and (max-width: 520px) {
+  @media screen and (max-width: 620px) {
     a {
       margin-left: 8px;
       padding: 10px 2px;
@@ -70,6 +70,7 @@ const { current = '' } = Astro.props;
   <a class={current === "" ? "selected" : ""} href='/'>home</a>
   <!-- <a class={current === "about" ? "selected" : ""} href='/about'>about</a> -->
   <a class={current === "blog" ? "selected" : ""} href='/blog/'>blog</a>
+  <a class={current === "progetti" ? "selected" : ""} href="/progetti/">Progetti</a>
   <div class="theme-toggle-container">
     <ThemeToggleButton />
   </div>

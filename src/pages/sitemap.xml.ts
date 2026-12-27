@@ -1,3 +1,4 @@
+import { getCollection } from "astro:content";
 import type { APIRoute } from 'astro';
 import { getPosts, postsPerPage, blogPagePath } from '../lib/posts';
 
@@ -7,7 +8,9 @@ const escapeXml = (value: string) => value.replace(/[<>&"']/g, (character) => ({
 
 export const GET: APIRoute = async ({ site }) => {
   const posts = await getPosts();
+  const projects = await getCollection("projects");
   const paths = ['/', '/blog/', '/links/', '/uauaua/',
+    "/progetti/", ...projects.map(({ id }) => `/progetti/${id}/`),
     ...Array.from({ length: Math.max(0, Math.ceil(posts.length / postsPerPage) - 1) }, (_, i) => blogPagePath(i + 2)),
     ...posts.map((post) => `/blog/${post.data.slug}/`),
   ];

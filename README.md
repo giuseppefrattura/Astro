@@ -1,70 +1,52 @@
-# [Astro](https://astro.build) Blog Template
+# giuseppefrattura.com
 
-[![Screenshot](screenshot.png)](https://astro-blog-template.netlify.app/)
+Sorgente del sito personale e blog di **Giuseppe Frattura**, disponibile online all'indirizzo [https://www.giuseppefrattura.com](https://www.giuseppefrattura.com).
 
-## 👉 Check out the ✨ [Live Demo](https://astro-blog-template.netlify.app/) ✨
+Il sito raccoglie articoli su sviluppo software, intelligenza artificiale, homelab e fotografia, oltre a una sezione dedicata ai progetti personali e ai collegamenti principali.
 
-## 👩‍🚀 Getting Started
+## Caratteristiche principali
 
-### Locally
+- Sito statico sviluppato con **Astro 7** (`output: "static"`).
+- Blog in Markdown con paginazione, feed RSS ([`/feed.xml`](https://www.giuseppefrattura.com/feed.xml)), `sitemap.xml` e indice JSON statico (`/api/posts.json`).
+- Sezione dedicata ai **Progetti** (`src/data/projects/`).
+- Tema chiaro/scuro gestito senza runtime di framework client-side.
+- Supporto sperimentale a **WebMCP** (`document.modelContext` e form dichiarativo di ricerca sul blog).
+- Ottimizzazione automatica delle immagini in WebP tramite `astro:assets`.
+- Deploy automatizzato su **AWS S3 + CloudFront** tramite GitHub Actions (`.github/workflows/astro.yml`), con controlli pre-deploy su HTML, metadati, redirect e link.
 
-```
-npm init astro -- --template Charca/astro-blog-template
-```
+## Struttura del progetto
 
-### On StackBlitz
-
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/charca/astro-blog-template)
-
-## ✨ Features:
-
-- ✅ Astro 4.0
-- ✅ Dark Mode
-- ✅ Full Markdown support
-- ✅ SEO-friendly setup with canonical URLs and OpenGraph data
-- ✅ RSS 2.0 generation
-- ✅ Sitemap.xml generation
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```
+```text
 /
-├── public/
-│   ├── robots.txt
-│   └── favicon.ico
+├── public/                 # Asset statici serviti direttamente (favicon, robots.txt, ecc.)
+├── scripts/                # Script di verifica build e regole CloudFront
 ├── src/
-│   ├── components/
-│   │   └── Tour.astro
-│   └── pages/
-│       └── index.astro
+│   ├── components/         # Componenti Astro riutilizzabili
+│   ├── data/
+│   │   ├── assets/         # Immagini locali ottimizzate in build
+│   │   ├── blog-posts/     # Articoli del blog in Markdown
+│   │   └── projects/       # Schede dei progetti personali
+│   ├── layouts/            # Layout base delle pagine
+│   ├── lib/                # Utility (query post, remark plugin, WebMCP)
+│   └── pages/              # Route del sito (home, blog, progetti, links, uauaua, feed, sitemap)
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Comandi principali
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Tutti i comandi vanno eseguiti dalla radice del repository:
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Comando | Descrizione |
+| :--- | :--- |
+| `npm install` | Installa le dipendenze |
+| `npm run dev` | Avvia il server di sviluppo locale |
+| `npm run build` | Compila il sito statico nella cartella `./dist/` |
+| `npm run preview` | Avvia l'anteprima locale della build generata |
+| `npm run check:site` | Valida pagine generate, metadati, sitemap, feed RSS e asset locali |
+| `npm run check:infra` | Esegue i test sulla configurazione CloudFront/redirect |
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command           | Action                                       |
-| :---------------- | :------------------------------------------- |
-| `npm install`     | Installs dependencies                        |
-| `npm run dev`     | Starts local dev server at `localhost:3030`  |
-| `npm run build`   | Build your production site to `./dist/`      |
-| `npm run preview` | Preview your build locally, before deploying |
-
-## Update Astro version
+## Aggiornamento di Astro
 
 ```bash
 npx @astrojs/upgrade
 ```
-
-## 👀 Want to learn more?
-
-Feel free to check [Astro's documentation](https://github.com/withastro/astro) or jump into Astro's [Discord server](https://astro.build/chat).
