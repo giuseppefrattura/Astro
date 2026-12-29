@@ -4,7 +4,7 @@ description: "L'elenco aggiornato di hardware, desk setup, homelab, attrezzatura
 updatedAt: "Dicembre 2026"
 ---
 
-Questa pagina raccoglie l'hardware, il software e gli strumenti che utilizzo ogni giorno per sviluppare, gestire il mio homelab, fotografare e allenarmi — ispirata al movimento [uses.tech](https://uses.tech/) e alle pagine di [Dan Vega](https://www.danvega.dev/uses/), [Iain Schmitt](https://iainschmitt.com/uses), [CodeAndRun](https://www.codeandrun.it/uses/) e [Maoudia](https://www.maoudia.com/uses/).
+Questa pagina raccoglie l'hardware, il software e gli strumenti che utilizzo ogni giorno per sviluppare, gestire il mio homelab, fotografare e allenarmi.
 
 ---
 
