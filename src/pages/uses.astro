@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Content, frontmatter } from '../data/uses.md';
+
+const title = frontmatter.title ?? 'Gear & Uses';
+const description = frontmatter.description ?? 'Hardware, software e strumenti che uso ogni giorno.';
+const updatedAt = frontmatter.updatedAt ?? 'Dicembre 2026';
+const permalink = new URL('/uses/', Astro.site).href;
+
+const sections = [
+  { id: 'workstation--desk-setup', label: 'Workstation' },
+  { id: 'homelab--rete', label: 'Homelab' },
+  { id: 'fotografia--video', label: 'Fotografia' },
+  { id: 'software-terminale--ai', label: 'Software & AI' },
+  { id: 'running-palestra--everyday-carry', label: 'Running & EDC' },
+];
+---
+<BaseLayout title={title} description={description} permalink={permalink} current="uses">
+  <article class="uses-page">
+    <header class="uses-hero">
+      <p class="uses-badge">Ultimo aggiornamento: {updatedAt}</p>
+      <h1>{title}</h1>
+      <nav class="uses-jump-nav" aria-label="Sezioni della pagina">
+        {sections.map((section) => (
+          <a href={`#${section.id}`}>{section.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <div class="uses-content content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .uses-page {
+    width: 100%;
+    max-width: 56rem;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+  }
+
+  .uses-hero {
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--text-secondary) 25%, transparent);
+    margin-bottom: 2rem;
+  }
+
+  .uses-badge {
+    display: inline-block;
+    margin: 0 0 0.85rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-family: var(--font-family-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--theme-accent);
+    background: color-mix(in srgb, var(--theme-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--theme-accent) 30%, transparent);
+  }
+
+  .uses-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+    line-height: 1.15;
+  }
+
+  .uses-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .uses-jump-nav a {
+    font-family: var(--font-family-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-main);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--text-secondary) 30%, transparent);
+    background: color-mix(in srgb, var(--text-main) 4%, var(--background-body));
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .uses-jump-nav a:hover {
+    border-color: var(--theme-accent);
+    color: var(--theme-accent);
+    transform: translateY(-1px);
+  }
+
+  .uses-content :global(hr) {
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--text-secondary) 20%, transparent);
+  }
+
+  .uses-content :global(h2) {
+    margin: 2rem 0 1rem;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .uses-content :global(h2)::before {
+    content: '';
+    display: inline-block;
+    width: 0.3rem;
+    height: 1.25em;
+    border-radius: 999px;
+    background: var(--theme-accent);
+    flex-shrink: 0;
+  }
+
+  .uses-content :global(h3) {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+  }
+
+  .uses-content :global(ul) {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .uses-content :global(li) {
+    margin: 0;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--text-secondary) 22%, transparent);
+    background: color-mix(in srgb, var(--text-main) 3%, var(--background-body));
+    font-size: 0.96rem;
+    line-height: 1.55;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .uses-content :global(li:hover) {
+    border-color: color-mix(in srgb, var(--theme-accent) 55%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px color-mix(in srgb, #000 8%, transparent);
+  }
+
+  .uses-content :global(li strong) {
+    display: block;
+    font-family: var(--font-family-sans);
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-main);
+  }
+</style>
